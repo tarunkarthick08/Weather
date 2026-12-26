@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Live weather dashboard with current conditions and five-day forecasts.">
+
+    <title>TK Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <h2>TK<span>.</span> Weather</h2>
+        <p>Your daily weather companion</p>
+    </header>
+
+    <main class="container">
+
+        <section class="dashboard">
+
+            <div class="heading">
+                <p class="tag">LIVE WEATHER DASHBOARD</p>
+                <h1>Weather Forecast</h1>
+                <p>Find the weather conditions in your city.</p>
+            </div>
+
+            <!-- CITY SEARCH -->
+
+            <form id="form" class="search-form">
+
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Enter city name..."
+                    maxlength="80"
+                    autocomplete="off"
+                    aria-label="Enter city name"
+                >
+
+                <button type="submit" id="searchBtn">
+                    Search
+                </button>
+
+            </form>
+
+            <!-- STATUS MESSAGE -->
+
+            <p id="status" class="status" role="status"
+                aria-live="polite">
+                Search for a city to see its weather.
+            </p>
+
+            <!-- CURRENT WEATHER -->
+
+            <section id="current" class="current-card" hidden>
+
+                <div class="current-top">
+
+                    <div>
+                        <p class="small-label">CURRENT WEATHER</p>
+                        <h2 id="location">City Name</h2>
+                        <p id="date"></p>
+                    </div>
+
+                    <div class="weather-icon" id="currentIcon">
+                        ☀
+                    </div>
+
+                </div>
+
+                <div class="temperature-area">
+
+                    <h1>
+                        <span id="temperature">--</span>°C
+                    </h1>
+
+                    <p id="condition">Clear</p>
+
+                </div>
+
+                <div class="weather-details">
+
+                    <div class="detail">
+                        <span>Feels Like</span>
+                        <strong id="feels">--°C</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Humidity</span>
+                        <strong id="humidity">--%</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Wind Speed</span>
+                        <strong id="wind">-- km/h</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FIVE DAY FORECAST -->
+
+            <section id="forecastSection" hidden>
+
+                <h2 class="forecast-heading">
+                    5-Day Forecast
+                </h2>
+
+                <div id="forecast" class="forecast-grid"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Tarun Karthick G | Weather Dashboard</p>
+        <p>Weather data powered by Open-Meteo</p>
+    </footer>
+
+</body>
+</html>
